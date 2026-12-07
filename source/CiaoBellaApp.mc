@@ -9,11 +9,22 @@ class CiaoBellaApp extends Application.AppBase {
     }
 
     function getInitialView() as [WatchUi.Views] or [WatchUi.Views, WatchUi.InputDelegates] {
-        return [ new CiaoBellaView() ];
+        return [ initialView() ];
     }
 
     function onSettingsChanged() as Void {
         Config.load();
         WatchUi.requestUpdate();
     }
+}
+
+(:nogallery)
+function initialView() as WatchUi.Views {
+    return new CiaoBellaView();
+}
+
+// gallery.jungle swaps the face for a sheet of every glyph and icon.
+(:gallery)
+function initialView() as WatchUi.Views {
+    return new GalleryView();
 }

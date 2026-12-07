@@ -5,7 +5,7 @@ MONKEYC := $(SDK_BIN)/monkeyc
 MONKEYDO := $(SDK_BIN)/monkeydo
 JUNGLE := ciaobella.jungle
 
-.PHONY: build test run live shot package clean sim
+.PHONY: build test run live gallery shot package clean sim
 
 build:
 	@mkdir -p bin
@@ -31,6 +31,13 @@ live: sim
 	$(MONKEYC) -d $(DEVICE) -f "$(JUNGLE);live.jungle" -o bin/ciaobella-live.prg -y $(KEY) -w
 	@pkill -f monkeydo || true
 	@nohup $(MONKEYDO) bin/ciaobella-live.prg $(DEVICE) > bin/run.log 2>&1 &
+	@sleep 4
+
+gallery: sim
+	@mkdir -p bin
+	$(MONKEYC) -d $(DEVICE) -f "$(JUNGLE);gallery.jungle" -o bin/ciaobella-gallery.prg -y $(KEY) -w
+	@pkill -f monkeydo || true
+	@nohup $(MONKEYDO) bin/ciaobella-gallery.prg $(DEVICE) > bin/run.log 2>&1 &
 	@sleep 4
 
 shot: sim

@@ -23,6 +23,7 @@ ln -s ~/.Garmin/ConnectIQ/Fonts "$D/Fonts"
 | `make test`    | Run the unit tests in the simulator                                         |
 | `make run`     | Build and load the face into the simulator                                  |
 | `make live`    | Load a build that redraws every second (to watch the variation) |
+| `make gallery` | Load a sheet of every digit, symbol and icon (both colour modes), redrawn every second |
 | `make shot`    | Build with a tinted debug background, load it and screenshot to `bin/shot.png` |
 | `make package` | Build the release `bin/ciaobella.iq` for upload                             |
 
