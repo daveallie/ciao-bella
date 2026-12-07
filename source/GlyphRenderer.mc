@@ -96,6 +96,7 @@ module GlyphRenderer {
         iconStyle.segLen = style.segLen;
         iconStyle.wobble = style.wobble * 0.4;
         iconStyle.smoothPasses = 0;
+        iconStyle.grain = style.grain;
         drawStrokes(dc, Glyphs.icon(id), x, cy, Glyphs.ICON_W, Glyphs.ICON_H, 1.0, 0.0, 0.0, iconStyle, color, rng);
     }
 
@@ -151,6 +152,44 @@ module GlyphRenderer {
         return out;
     }
 
+    // Fixed noise in [0,1): texture reads this instead of the Rng, which is too slow per speck.
+    const NOISE = [0.452, 0.560, 0.924, 0.466, 0.508, 0.587, 0.185, 0.512, 0.630, 0.793, 0.094, 0.303, 0.091, 0.810, 0.693, 0.042, 0.982, 0.965, 0.654, 0.616, 0.157, 0.015, 0.528, 0.060, 0.190, 0.242, 0.030, 0.464, 0.441, 0.842, 0.519, 0.640, 0.500, 0.662, 0.457, 0.278, 0.998, 0.996, 0.840, 0.708, 0.315, 0.230, 0.289, 0.070, 0.766, 0.400, 0.847, 0.387, 0.958, 0.847, 0.001, 0.210, 0.910, 0.470, 0.980, 0.397, 0.073, 0.629, 0.779, 0.270, 0.087];
+
+    // Crayon texture for one segment as flat [x, y, kind] triples: kind 0 = speck just outside
+    // the line edge (ragged edge), kind 1 = hole inside the line (paper showing through).
+    function grain(x0 as Float, y0 as Float, x1 as Float, y1 as Float, weight as Number,
+            density as Float, rng as Rng) as Array<Float or Number> {
+        var dx = x1 - x0;
+        var dy = y1 - y0;
+        var len = Math.sqrt(dx * dx + dy * dy);
+        var out = [] as Array<Float or Number>;
+        if (len == 0) {
+            return out;
+        }
+        var nx = -dy / len;
+        var ny = dx / len;
+        var half = weight / 2.0;
+        var edges = Math.round(len * density).toNumber();
+        var holes = Math.round(len * density * 0.6).toNumber();
+        var n = NOISE.size();
+        var j = rng.pick(n);
+        for (var i = 0; i < edges + holes; i++) {
+            var t = NOISE[j % n];
+            var r = NOISE[(j + 7) % n];
+            j += 3;
+            var off = 0.0;
+            if (i < edges) {
+                off = (half + r) * (i % 2 == 0 ? 1 : -1);
+            } else {
+                off = (r - 0.5) * 0.6 * weight;
+            }
+            out.add(x0 + dx * t + nx * off);
+            out.add(y0 + dy * t + ny * off);
+            out.add(i < edges ? 0 : 1);
+        }
+        return out;
+    }
+
     // Scale, tilt and lift are about the cell centre so a glyph stays roughly in place on cy.
     function drawStrokes(dc as Dc, strokes as Array<Array<Number>>, x as Float, cy as Float,
             cellW as Number, cellH as Number, sf as Float, tilt as Float, lift as Float,
@@ -163,6 +202,8 @@ module GlyphRenderer {
         var r = style.weight / 2.0;
         // Nodes shared by strokes (split at sharp corners) must wobble together or the corner gaps.
         var offsets = {} as Dictionary<Number, [Float, Float]>;
+        // Texture gets its own stream so toggling it never changes the glyph shapes.
+        var grainRng = new Rng(rng.next());
         for (var j = 0; j < strokes.size(); j++) {
             var nodes = strokes[j];
             var grid = [] as Array<Float>;
@@ -185,6 +226,27 @@ module GlyphRenderer {
             }
             for (var p = 0; p < style.smoothPasses; p++) {
                 pts = relax(pts, 0.5);
+            }
+            if (style.grain > 0.0) {
+                for (var k = 2; k < pts.size(); k += 2) {
+                    dc.drawLine(pts[k - 2], pts[k - 1], pts[k], pts[k + 1]);
+                }
+                // drawPoint uses the pen width, so texture specks need a 1px pen.
+                dc.setPenWidth(1);
+                for (var k = 2; k < pts.size(); k += 2) {
+                    var g = grain(pts[k - 2], pts[k - 1], pts[k], pts[k + 1], style.weight, style.grain, grainRng);
+                    for (var q = 0; q < g.size(); q += 3) {
+                        dc.setColor(g[q + 2] == 0 ? color : Graphics.COLOR_BLACK, Graphics.COLOR_TRANSPARENT);
+                        dc.drawPoint(g[q], g[q + 1]);
+                    }
+                }
+                dc.setColor(color, Graphics.COLOR_TRANSPARENT);
+                dc.setPenWidth(style.weight);
+                if (r > 1.5) {
+                    dc.fillCircle(pts[0], pts[1], r);
+                    dc.fillCircle(pts[pts.size() - 2], pts[pts.size() - 1], r);
+                }
+                continue;
             }
             for (var k = 0; k < pts.size(); k += 2) {
                 if (k > 0) {
