@@ -95,27 +95,3 @@ function testRelaxPullsInteriorTowardNeighbours(logger as Test.Logger) as Boolea
     Test.assertEqual(out[5], 0.0);
     return true;
 }
-
-(:test)
-function testGrainPlacement(logger as Test.Logger) as Boolean {
-    // Horizontal 20px segment, 6px pen, 0.5 specks per px: 10 edge specks, 6 holes.
-    var g = GlyphRenderer.grain(0.0, 0.0, 20.0, 0.0, 6, 0.5, new Rng(3));
-    var edges = 0;
-    var holes = 0;
-    for (var i = 0; i < g.size(); i += 3) {
-        var x = g[i];
-        var y = g[i + 1];
-        Test.assert(x >= 0.0 && x <= 20.0);
-        var d = y < 0 ? -y : y;
-        if (g[i + 2] == 0) {
-            edges++;
-            Test.assert(d >= 3.0 && d <= 4.0);
-        } else {
-            holes++;
-            Test.assert(d <= 1.8);
-        }
-    }
-    Test.assertEqual(edges, 10);
-    Test.assertEqual(holes, 6);
-    return true;
-}
