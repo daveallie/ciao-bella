@@ -26,8 +26,12 @@ run: build sim
 	@nohup $(MONKEYDO) bin/ciaobella.prg $(DEVICE) > bin/run.log 2>&1 &
 	@sleep 4
 
-shot: run
-	@sleep 4
+shot: sim
+	@mkdir -p bin
+	$(MONKEYC) -d $(DEVICE) -f "$(JUNGLE);shot.jungle" -o bin/ciaobella-shot.prg -y $(KEY) -w
+	@pkill -f monkeydo || true
+	@nohup $(MONKEYDO) bin/ciaobella-shot.prg $(DEVICE) > bin/run.log 2>&1 &
+	@sleep 8
 	tools/shot-mac.sh bin/shot.png
 
 package:

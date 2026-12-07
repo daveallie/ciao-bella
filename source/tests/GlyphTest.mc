@@ -51,3 +51,47 @@ function testMeasure(logger as Test.Logger) as Boolean {
     Test.assertEqual(GlyphRenderer.measure("10", st), 48.0);
     return true;
 }
+
+(:test)
+function testInkBounds(logger as Test.Logger) as Boolean {
+    var st = new Style();
+    st.unit = 2.0;
+    st.gap = 4.0;
+    var b = GlyphRenderer.inkBounds("1", st);
+    Test.assertEqual(b[0], 4.0);
+    Test.assertEqual(b[1], 12.0);
+    // '2' cell starts at 14 units and its ink reaches x=10, so the right edge is 24 units.
+    b = GlyphRenderer.inkBounds("12", st);
+    Test.assertEqual(b[0], 4.0);
+    Test.assertEqual(b[1], 48.0);
+    return true;
+}
+
+(:test)
+function testSubdivideSplitsLongSegments(logger as Test.Logger) as Boolean {
+    var out = GlyphRenderer.subdivide([0.0, 0.0, 10.0, 0.0], 4.0);
+    Test.assertEqual(out.size(), 8);
+    Test.assertEqual(out[0], 0.0);
+    Test.assert(out[2] > 3.3 && out[2] < 3.4);
+    Test.assertEqual(out[6], 10.0);
+    return true;
+}
+
+(:test)
+function testSubdivideKeepsShortSegments(logger as Test.Logger) as Boolean {
+    var out = GlyphRenderer.subdivide([0.0, 0.0, 2.0, 0.0, 2.0, 3.0], 4.0);
+    Test.assertEqual(out.size(), 6);
+    return true;
+}
+
+(:test)
+function testRelaxPullsInteriorTowardNeighbours(logger as Test.Logger) as Boolean {
+    var out = GlyphRenderer.relax([0.0, 0.0, 10.0, 10.0, 20.0, 0.0], 0.5);
+    Test.assertEqual(out[0], 0.0);
+    Test.assertEqual(out[1], 0.0);
+    Test.assertEqual(out[2], 10.0);
+    Test.assertEqual(out[3], 5.0);
+    Test.assertEqual(out[4], 20.0);
+    Test.assertEqual(out[5], 0.0);
+    return true;
+}
