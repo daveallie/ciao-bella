@@ -2,6 +2,10 @@
 
 A playful Garmin watch face for the Forerunner 165 / 165 Music and 255 Music. The time is drawn as wobbly, hand-drawn pastel digits that are redrawn every minute and on each wrist raise. Four configurable corners can show the date, battery, steps, heart rate or calories.
 
+| Classic | Each field its own colour | Always-on (wrist down) | Forerunner 255 Music |
+|:-:|:-:|:-:|:-:|
+| ![Classic](screenshots/fr165m-classic.png) | ![Per-field colours](screenshots/fr165m-per-field.png) | ![Always-on](screenshots/fr165m-always-on.png) | ![Forerunner 255 Music](screenshots/fr255m-classic.png) |
+
 ## Setup (once)
 
 Requires the Connect IQ SDK, installed with [`connect-iq-sdk-manager-cli`](https://github.com/lindell/connect-iq-sdk-manager-cli), and a developer key at `~/.connectiq/developer_key.der`.
