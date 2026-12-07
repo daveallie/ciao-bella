@@ -5,6 +5,7 @@ import Toybox.WatchUi;
 class CiaoBellaApp extends Application.AppBase {
     function initialize() {
         AppBase.initialize();
+        Config.load();
     }
 
     function getInitialView() as [WatchUi.Views] or [WatchUi.Views, WatchUi.InputDelegates] {
@@ -12,6 +13,7 @@ class CiaoBellaApp extends Application.AppBase {
     }
 
     function onSettingsChanged() as Void {
+        Config.load();
         WatchUi.requestUpdate();
     }
 }

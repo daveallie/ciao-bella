@@ -1,0 +1,7 @@
+<properties xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://developer.garmin.com/downloads/connect-iq/resources.xsd">
+    <property id="slotTopLeft" type="number">-1</property>
+    <property id="slotTopRight" type="number">-1</property>
+    <property id="slotBottomLeft" type="number">-1</property>
+    <property id="slotBottomRight" type="number">-1</property>
+    <property id="colourMode" type="number">-1</property>
+</properties>

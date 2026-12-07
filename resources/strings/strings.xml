@@ -1,3 +1,19 @@
 <strings>
     <string id="AppName">CiaoBella</string>
+    <string id="SlotTopLeftTitle">Top left</string>
+    <string id="SlotTopRightTitle">Top right</string>
+    <string id="SlotBottomLeftTitle">Bottom left</string>
+    <string id="SlotBottomRightTitle">Bottom right</string>
+    <string id="SlotPrompt">What this corner of the face shows</string>
+    <string id="OptDefault">Default</string>
+    <string id="OptDate">Date</string>
+    <string id="OptBattery">Battery</string>
+    <string id="OptSteps">Steps</string>
+    <string id="OptHeartRate">Heart rate</string>
+    <string id="OptCalories">Calories</string>
+    <string id="OptEmpty">Empty</string>
+    <string id="ColourModeTitle">Field colours</string>
+    <string id="ColourModePrompt">Classic: red icons, white numbers. Each field its own colour: one pastel per field.</string>
+    <string id="OptClassic">Classic</string>
+    <string id="OptPerField">Each field its own colour</string>
 </strings>

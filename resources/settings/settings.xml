@@ -1,0 +1,53 @@
+<settings xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://developer.garmin.com/downloads/connect-iq/resources.xsd">
+    <setting propertyKey="@Properties.slotTopLeft" title="@Strings.SlotTopLeftTitle" prompt="@Strings.SlotPrompt">
+        <settingConfig type="list">
+            <listEntry value="-1">@Strings.OptDefault</listEntry>
+            <listEntry value="0">@Strings.OptDate</listEntry>
+            <listEntry value="1">@Strings.OptBattery</listEntry>
+            <listEntry value="2">@Strings.OptSteps</listEntry>
+            <listEntry value="3">@Strings.OptHeartRate</listEntry>
+            <listEntry value="4">@Strings.OptCalories</listEntry>
+            <listEntry value="-2">@Strings.OptEmpty</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.slotTopRight" title="@Strings.SlotTopRightTitle" prompt="@Strings.SlotPrompt">
+        <settingConfig type="list">
+            <listEntry value="-1">@Strings.OptDefault</listEntry>
+            <listEntry value="0">@Strings.OptDate</listEntry>
+            <listEntry value="1">@Strings.OptBattery</listEntry>
+            <listEntry value="2">@Strings.OptSteps</listEntry>
+            <listEntry value="3">@Strings.OptHeartRate</listEntry>
+            <listEntry value="4">@Strings.OptCalories</listEntry>
+            <listEntry value="-2">@Strings.OptEmpty</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.slotBottomLeft" title="@Strings.SlotBottomLeftTitle" prompt="@Strings.SlotPrompt">
+        <settingConfig type="list">
+            <listEntry value="-1">@Strings.OptDefault</listEntry>
+            <listEntry value="0">@Strings.OptDate</listEntry>
+            <listEntry value="1">@Strings.OptBattery</listEntry>
+            <listEntry value="2">@Strings.OptSteps</listEntry>
+            <listEntry value="3">@Strings.OptHeartRate</listEntry>
+            <listEntry value="4">@Strings.OptCalories</listEntry>
+            <listEntry value="-2">@Strings.OptEmpty</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.slotBottomRight" title="@Strings.SlotBottomRightTitle" prompt="@Strings.SlotPrompt">
+        <settingConfig type="list">
+            <listEntry value="-1">@Strings.OptDefault</listEntry>
+            <listEntry value="0">@Strings.OptDate</listEntry>
+            <listEntry value="1">@Strings.OptBattery</listEntry>
+            <listEntry value="2">@Strings.OptSteps</listEntry>
+            <listEntry value="3">@Strings.OptHeartRate</listEntry>
+            <listEntry value="4">@Strings.OptCalories</listEntry>
+            <listEntry value="-2">@Strings.OptEmpty</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.colourMode" title="@Strings.ColourModeTitle" prompt="@Strings.ColourModePrompt">
+        <settingConfig type="list">
+            <listEntry value="-1">@Strings.OptDefault</listEntry>
+            <listEntry value="0">@Strings.OptClassic</listEntry>
+            <listEntry value="1">@Strings.OptPerField</listEntry>
+        </settingConfig>
+    </setting>
+</settings>
