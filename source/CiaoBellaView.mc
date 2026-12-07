@@ -60,7 +60,7 @@ class CiaoBellaView extends WatchUi.WatchFace {
         var left = c[0] - units * style.unit / 2.0;
         var colors = Fields.colors(type, Config.mode);
         // Offset seed per slot so slots wobble independently of the clock and each other.
-        var rng = new Rng(seed + 7919 * (slot + 1));
+        var rng = new Rng(mixSeed(seed + 7919 * (slot + 1)));
         GlyphRenderer.drawIcon(dc, Fields.iconFor(type), left, c[1], style, colors[0], rng);
         GlyphRenderer.drawText(dc, text, left + (iconW + iconGap) * style.unit, c[1], style, [colors[1]], rng);
     }

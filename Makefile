@@ -12,7 +12,7 @@ build:
 	$(MONKEYC) -d $(DEVICE) -f $(JUNGLE) -o bin/ciaobella.prg -y $(KEY) -w
 
 sim:
-	@pgrep -f "ConnectIQ.app/Contents/MacOS/simulator" >/dev/null || { open "$(SDK_BIN)/ConnectIQ.app"; sleep 6; }
+	@pgrep -f "ConnectIQ.app/Contents/MacOS/simulator" >/dev/null || { open "$(SDK_BIN)/ConnectIQ.app"; sleep 15; }
 
 test: sim
 	@mkdir -p bin

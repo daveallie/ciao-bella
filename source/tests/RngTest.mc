@@ -47,3 +47,22 @@ function testBumpChangesSeed(logger as Test.Logger) as Boolean {
     Test.assertNotEqual(g.seedFor(600), s);
     return true;
 }
+
+(:test)
+function testPickNeverReachesN(logger as Test.Logger) as Boolean {
+    // This seed's first state is 2147483600, which rounds to 1.0 as a 32-bit float.
+    var r = new Rng(966493075);
+    Test.assert(r.pick(7) < 7);
+    r = new Rng(966493075);
+    Test.assert(r.range(-0.9, 0.9) < 0.9);
+    return true;
+}
+
+(:test)
+function testNextMinuteIsNotTheSameStreamShifted(logger as Test.Logger) as Boolean {
+    var g = new Regenerator(1);
+    var s = g.seedFor(600);
+    var t = g.seedFor(601);
+    Test.assertNotEqual(new Rng(s).next(), t);
+    return true;
+}

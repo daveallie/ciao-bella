@@ -13,7 +13,7 @@ class Regenerator {
             _seed = lcgStep(_seed);
             _minute = minuteOfDay;
         }
-        return _seed;
+        return mixSeed(_seed);
     }
 
     function bump() as Void {
