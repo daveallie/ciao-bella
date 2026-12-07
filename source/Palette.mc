@@ -27,13 +27,7 @@ module Palette {
             var c = CRAYONS[rng.pick(CRAYONS.size())];
             if (out.indexOf(c) >= 0) {
                 if (repeated) {
-                    var unused = [] as Array<Number>;
-                    for (var k = 0; k < CRAYONS.size(); k++) {
-                        if (out.indexOf(CRAYONS[k]) < 0) {
-                            unused.add(CRAYONS[k]);
-                        }
-                    }
-                    c = unused[rng.pick(unused.size())];
+                    c = unusedColour(out, rng);
                 } else {
                     repeated = true;
                 }
@@ -41,5 +35,16 @@ module Palette {
             out.add(c);
         }
         return out;
+    }
+
+    // A random crayon not in `used`.
+    function unusedColour(used as Array<Number>, rng as Rng) as Number {
+        var unused = [] as Array<Number>;
+        for (var k = 0; k < CRAYONS.size(); k++) {
+            if (used.indexOf(CRAYONS[k]) < 0) {
+                unused.add(CRAYONS[k]);
+            }
+        }
+        return unused[rng.pick(unused.size())];
     }
 }

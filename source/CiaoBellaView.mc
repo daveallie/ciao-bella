@@ -98,22 +98,18 @@ class CiaoBellaView extends WatchUi.WatchFace {
         var text = formatTime(t.hour, t.min, System.getDeviceSettings().is24Hour);
         var rng = new Rng(seed);
         var colors = Palette.pickColours(text.length() - 1, rng);
-        if (lowPower()) {
-            for (var i = 0; i < colors.size(); i++) {
-                colors[i] = Palette.dim(colors[i], 0.5);
-            }
-        }
-        // drawText cycles colours per drawn glyph, so give the colon the first digit's colour.
+        var colon = Palette.unusedColour(colors, rng);
+        // drawText takes one colour per drawn glyph, in order; the colon gets its own unused crayon.
         var cycled = [] as Array<Number>;
         var colonAt = text.find(":");
         var d = 0;
         for (var i = 0; i < text.length(); i++) {
-            if (i == colonAt) {
-                cycled.add(colors[0]);
-            } else {
-                cycled.add(colors[d]);
+            var c = colon;
+            if (i != colonAt) {
+                c = colors[d];
                 d++;
             }
+            cycled.add(lowPower() ? Palette.dim(c, 0.5) : c);
         }
         var style = lowPower() ? lowPowerStyle(w) : clockStyle(w);
         var ink = GlyphRenderer.inkBounds(text, style);

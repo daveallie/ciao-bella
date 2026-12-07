@@ -27,3 +27,15 @@ function testAtMostOneColourReuse(logger as Test.Logger) as Boolean {
     Test.assert(sawRepeat);
     return true;
 }
+
+(:test)
+function testColonColourIsUnusedByDigits(logger as Test.Logger) as Boolean {
+    for (var seed = 1; seed <= 300; seed++) {
+        var rng = new Rng(mixSeed(seed));
+        var digits = Palette.pickColours(4, rng);
+        var colon = Palette.unusedColour(digits, rng);
+        Test.assert(digits.indexOf(colon) < 0);
+        Test.assert(Palette.CRAYONS.indexOf(colon) >= 0);
+    }
+    return true;
+}
