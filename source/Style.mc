@@ -39,7 +39,7 @@ function fieldStyle(w as Number) as Style {
     s.wobble = 0.45;
     s.smoothPasses = 1;
     s.sizeVar = 0.0;
-    s.gap = 3.0;
+    s.gap = 2.0;
     return s;
 }
 

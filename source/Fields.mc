@@ -20,7 +20,7 @@ module Fields {
     function format(type as Number, snap as Dictionary) as String {
         switch (type) {
             case DATE:
-                return snap[:day].toString() + " / " + snap[:month].toString();
+                return snap[:day].toString() + "/" + snap[:month].toString();
             case BATTERY:
                 var b = snap[:battery];
                 return (b == null ? 0 : Math.round(b).toNumber()).toString() + "%";
@@ -33,6 +33,17 @@ module Fields {
                 return hr == null ? "-" : hr.toString();
         }
         return "";
+    }
+
+    // Widest realistic value per field, so every slot can share one size that never jumps.
+    function widest(type as Number) as String {
+        switch (type) {
+            case DATE: return "28/12";
+            case BATTERY: return "100%";
+            case STEPS: return "99999";
+            case HEART_RATE: return "188";
+        }
+        return "9999";
     }
 
     function orZero(v) as String {

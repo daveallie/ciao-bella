@@ -4,7 +4,7 @@ import Toybox.Test;
 (:test)
 function testFormatValues(logger as Test.Logger) as Boolean {
     var s = {:day=>7, :month=>12, :battery=>76.6, :steps=>12345, :calories=>1840, :hr=>64};
-    Test.assertEqual(Fields.format(Fields.DATE, s), "7 / 12");
+    Test.assertEqual(Fields.format(Fields.DATE, s), "7/12");
     Test.assertEqual(Fields.format(Fields.BATTERY, s), "77%");
     Test.assertEqual(Fields.format(Fields.STEPS, s), "12345");
     Test.assertEqual(Fields.format(Fields.CALORIES, s), "1840");
@@ -63,5 +63,22 @@ function testSideBySideSlotsLeaveAGap(logger as Test.Logger) as Boolean {
     var w = 390;
     var gap = Layout.slotCenter(1, w, w)[0] - Layout.slotCenter(0, w, w)[0] - Layout.SLOT_MAX_W * w;
     Test.assert(gap >= 0.05 * w);
+    return true;
+}
+
+(:test)
+function testWidestSamples(logger as Test.Logger) as Boolean {
+    Test.assertEqual(Fields.widest(Fields.DATE), "28/12");
+    Test.assertEqual(Fields.widest(Fields.BATTERY), "100%");
+    Test.assertEqual(Fields.widest(Fields.STEPS), "99999");
+    Test.assertEqual(Fields.widest(Fields.HEART_RATE), "188");
+    Test.assertEqual(Fields.widest(Fields.CALORIES), "9999");
+    return true;
+}
+
+(:test)
+function testSharedUnitIsSmallestFit(logger as Test.Logger) as Boolean {
+    Test.assertEqual(Layout.sharedUnit([40.0, 100.0], 2.0, 120.0), 1.2);
+    Test.assertEqual(Layout.sharedUnit([40.0], 2.0, 120.0), 2.0);
     return true;
 }
