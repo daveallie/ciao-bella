@@ -1,4 +1,4 @@
 project.manifest = manifest.xml
 base.sourcePath = source
 base.resourcePath = resources
-base.excludeAnnotations = debugbg
+base.excludeAnnotations = debugbg;secondly

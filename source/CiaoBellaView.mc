@@ -7,6 +7,17 @@ import Toybox.WatchUi;
 (:plainbg) const BG_COLOR = 0x000000;
 (:debugbg) const BG_COLOR = 0x1E2A44;
 
+// live.jungle redraws every second so the variation can be watched in the simulator.
+(:minutely)
+function regenKey(t as System.ClockTime) as Number {
+    return t.hour * 60 + t.min;
+}
+
+(:secondly)
+function regenKey(t as System.ClockTime) as Number {
+    return (t.hour * 60 + t.min) * 60 + t.sec;
+}
+
 class CiaoBellaView extends WatchUi.WatchFace {
     private var _sleeping as Boolean = false;
     private var _regen as Regenerator;
@@ -23,7 +34,7 @@ class CiaoBellaView extends WatchUi.WatchFace {
         var w = dc.getWidth();
         var h = dc.getHeight();
         var t = System.getClockTime();
-        var seed = _regen.seedFor(t.hour * 60 + t.min);
+        var seed = _regen.seedFor(regenKey(t));
 
         drawClock(dc, w, h, t, seed);
         if (!_sleeping) {
