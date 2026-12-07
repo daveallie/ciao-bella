@@ -45,6 +45,6 @@ function fieldStyle(w as Number) as Style {
 
 function lowPowerStyle(w as Number) as Style {
     var s = clockStyle(w);
-    s.weight = 2;
+    s.weight = 3;
     return s;
 }

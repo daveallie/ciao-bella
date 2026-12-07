@@ -108,6 +108,9 @@ module GlyphRenderer {
 
     function drawColon(dc as Dc, x as Float, cy as Float, style as Style, color as Number, rng as Rng) as Void {
         var r = style.weight * 0.9;
+        if (r < style.unit * 0.5) {
+            r = style.unit * 0.5;
+        }
         dc.setColor(color, Graphics.COLOR_TRANSPARENT);
         var dx = 2.0;
         for (var i = 0; i < 2; i++) {

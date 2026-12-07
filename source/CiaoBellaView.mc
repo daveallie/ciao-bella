@@ -61,7 +61,8 @@ class CiaoBellaView extends WatchUi.WatchFace {
         var colors = [] as Array<Number>;
         var digits = text.length() - 1;
         for (var i = 0; i < digits; i++) {
-            colors.add(Palette.PASTELS[rng.pick(Palette.PASTELS.size())]);
+            var c = Palette.PASTELS[rng.pick(Palette.PASTELS.size())];
+            colors.add(_sleeping ? Palette.dim(c, 0.5) : c);
         }
         // drawText cycles colours per drawn glyph, so give the colon the first digit's colour.
         var cycled = [] as Array<Number>;
@@ -75,7 +76,7 @@ class CiaoBellaView extends WatchUi.WatchFace {
                 d++;
             }
         }
-        var style = clockStyle(w);
+        var style = _sleeping ? lowPowerStyle(w) : clockStyle(w);
         var ink = GlyphRenderer.inkBounds(text, style);
         var x = w / 2.0 - (ink[0] + ink[1]) / 2.0;
         GlyphRenderer.drawText(dc, text, x, h / 2.0, style, cycled, rng);
