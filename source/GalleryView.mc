@@ -20,12 +20,12 @@ class GalleryView extends WatchUi.WatchFace {
         var digits = clockStyle(w);
         digits.unit = w / 130.0;
         var rows = ["0123", "4567", "89:"];
-        var n = Palette.PASTELS.size();
+        var n = Palette.CRAYONS.size();
         var ci = 0;
         for (var i = 0; i < rows.size(); i++) {
             var cols = [] as Array<Number>;
             for (var k = 0; k < 4; k++) {
-                cols.add(Palette.PASTELS[ci % n]);
+                cols.add(Palette.CRAYONS[ci % n]);
                 ci++;
             }
             drawCentred(dc, rows[i], w, h * (0.18 + 0.135 * i), digits, cols, mixSeed(seed + i));

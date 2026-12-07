@@ -92,7 +92,7 @@ class CiaoBellaView extends WatchUi.WatchFace {
         var colors = [] as Array<Number>;
         var digits = text.length() - 1;
         for (var i = 0; i < digits; i++) {
-            var c = Palette.PASTELS[rng.pick(Palette.PASTELS.size())];
+            var c = Palette.CRAYONS[rng.pick(Palette.CRAYONS.size())];
             colors.add(_sleeping ? Palette.dim(c, 0.5) : c);
         }
         // drawText cycles colours per drawn glyph, so give the colon the first digit's colour.

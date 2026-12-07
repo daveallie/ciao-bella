@@ -37,8 +37,8 @@ function testColors(logger as Test.Logger) as Boolean {
     Test.assertEqual(c[0], 0xFF4040);
     Test.assertEqual(c[1], 0xFFFFFF);
     c = Fields.colors(Fields.STEPS, Config.PER_FIELD);
-    Test.assertEqual(c[0], 0x8CE99A);
-    Test.assertEqual(c[1], 0x8CE99A);
+    Test.assertEqual(c[0], 0x7DC23A);
+    Test.assertEqual(c[1], 0x7DC23A);
     return true;
 }
 
