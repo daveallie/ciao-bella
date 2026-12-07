@@ -17,7 +17,7 @@ class Style {
 function clockStyle(w as Number) as Style {
     var s = new Style();
     s.unit = w / 72.0;
-    s.weight = (w / 65).toNumber();
+    s.weight = (w / 48).toNumber();
     s.segLen = 2.5;
     s.tilt = 0.12;
     s.lift = 1.2;
@@ -30,8 +30,8 @@ function clockStyle(w as Number) as Style {
 
 function fieldStyle(w as Number) as Style {
     var s = new Style();
-    s.unit = w / 200.0;
-    var weight = (w / 130).toNumber();
+    s.unit = w / 170.0;
+    var weight = (w / 95).toNumber();
     s.weight = weight > 2 ? weight : 2;
     s.segLen = 3.5;
     s.tilt = 0.05;

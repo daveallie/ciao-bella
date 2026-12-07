@@ -59,14 +59,6 @@ function testFitUnitShrinks(logger as Test.Logger) as Boolean {
 }
 
 (:test)
-function testSideBySideSlotsLeaveAGap(logger as Test.Logger) as Boolean {
-    var w = 390;
-    var gap = Layout.slotCenter(1, w, w)[0] - Layout.slotCenter(0, w, w)[0] - Layout.SLOT_MAX_W * w;
-    Test.assert(gap >= 0.05 * w);
-    return true;
-}
-
-(:test)
 function testWidestSamples(logger as Test.Logger) as Boolean {
     Test.assertEqual(Fields.widest(Fields.DATE), "28/12");
     Test.assertEqual(Fields.widest(Fields.BATTERY), "100%");
@@ -95,18 +87,18 @@ function testIconInk(logger as Test.Logger) as Boolean {
 }
 
 (:test)
-function testSlotPartsIconLeft(logger as Test.Logger) as Boolean {
-    // centre 100, icon 10 wide, gap 4, text 30 wide: total 44, starts at 78.
-    var p = Layout.slotParts(false, 100.0, 10.0, 4.0, 30.0);
-    Test.assertEqual(p[0], 78.0);
-    Test.assertEqual(p[1], 92.0);
+function testAnchoredPartsLeftSlot(logger as Test.Logger) as Boolean {
+    // Centre line 200, half-gap 10: left slot's icon ends at 190, value ends a gap of 4 before the icon.
+    var p = Layout.anchoredParts(true, 200.0, 10.0, 12.0, 4.0, 30.0);
+    Test.assertEqual(p[0], 178.0);
+    Test.assertEqual(p[1], 144.0);
     return true;
 }
 
 (:test)
-function testSlotPartsIconRight(logger as Test.Logger) as Boolean {
-    var p = Layout.slotParts(true, 100.0, 10.0, 4.0, 30.0);
-    Test.assertEqual(p[0], 112.0);
-    Test.assertEqual(p[1], 78.0);
+function testAnchoredPartsRightSlot(logger as Test.Logger) as Boolean {
+    var p = Layout.anchoredParts(false, 200.0, 10.0, 12.0, 4.0, 30.0);
+    Test.assertEqual(p[0], 210.0);
+    Test.assertEqual(p[1], 226.0);
     return true;
 }

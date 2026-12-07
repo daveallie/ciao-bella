@@ -83,9 +83,9 @@ class CiaoBellaView extends WatchUi.WatchFace {
         var iconScale = GlyphRenderer.ICON_SCALE * unit;
         var textInk = GlyphRenderer.inkBounds(text, style);
         var c = Layout.slotCenter(slot, w, h);
-        // Left-hand slots put the icon after the value so all icons sit toward the middle.
-        var parts = Layout.slotParts(slot % 2 == 0, c[0], (iconInk[1] - iconInk[0]) * iconScale,
-            ICON_GAP * unit, textInk[1] - textInk[0]);
+        // Left-hand slots put the icon after the value; icons are pinned either side of the centre line.
+        var parts = Layout.anchoredParts(slot % 2 == 0, w / 2.0, Layout.ICON_HALF_GAP * w,
+            (iconInk[1] - iconInk[0]) * iconScale, ICON_GAP * unit, textInk[1] - textInk[0]);
         var colors = Fields.colors(type, Config.mode);
         // Offset seed per slot so slots wobble independently of the clock and each other.
         var rng = new Rng(mixSeed(seed + 7919 * (slot + 1)));
