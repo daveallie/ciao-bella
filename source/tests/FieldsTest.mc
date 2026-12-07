@@ -82,3 +82,31 @@ function testSharedUnitIsSmallestFit(logger as Test.Logger) as Boolean {
     Test.assertEqual(Layout.sharedUnit([40.0], 2.0, 120.0), 2.0);
     return true;
 }
+
+(:test)
+function testIconInk(logger as Test.Logger) as Boolean {
+    var b = Glyphs.iconInk(Glyphs.ICON_BATTERY);
+    Test.assertEqual(b[0], 5);
+    Test.assertEqual(b[1], 11);
+    b = Glyphs.iconInk(Glyphs.ICON_CALENDAR);
+    Test.assertEqual(b[0], 0);
+    Test.assertEqual(b[1], 12);
+    return true;
+}
+
+(:test)
+function testSlotPartsIconLeft(logger as Test.Logger) as Boolean {
+    // centre 100, icon 10 wide, gap 4, text 30 wide: total 44, starts at 78.
+    var p = Layout.slotParts(false, 100.0, 10.0, 4.0, 30.0);
+    Test.assertEqual(p[0], 78.0);
+    Test.assertEqual(p[1], 92.0);
+    return true;
+}
+
+(:test)
+function testSlotPartsIconRight(logger as Test.Logger) as Boolean {
+    var p = Layout.slotParts(true, 100.0, 10.0, 4.0, 30.0);
+    Test.assertEqual(p[0], 112.0);
+    Test.assertEqual(p[1], 78.0);
+    return true;
+}

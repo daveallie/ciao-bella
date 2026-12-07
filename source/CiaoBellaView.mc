@@ -49,7 +49,7 @@ class CiaoBellaView extends WatchUi.WatchFace {
         }
     }
 
-    private const ICON_GAP = 5.0;
+    private const ICON_GAP = 7.0;
 
     private function slotUnits(text as String, style as Style) as Float {
         return Glyphs.ICON_W * GlyphRenderer.ICON_SCALE + ICON_GAP + GlyphRenderer.measure(text, style) / style.unit;
@@ -71,16 +71,20 @@ class CiaoBellaView extends WatchUi.WatchFace {
             type as Number, snap as Dictionary, seed as Number, unit as Float) as Void {
         var text = Fields.format(type, snap);
         var style = fieldStyle(w);
-        var units = slotUnits(text, style);
         style.unit = unit;
+        var icon = Fields.iconFor(type);
+        var iconInk = Glyphs.iconInk(icon);
+        var iconScale = GlyphRenderer.ICON_SCALE * unit;
+        var textInk = GlyphRenderer.inkBounds(text, style);
         var c = Layout.slotCenter(slot, w, h);
-        var left = c[0] - units * unit / 2.0;
+        // Left-hand slots put the icon after the value so all icons sit toward the middle.
+        var parts = Layout.slotParts(slot % 2 == 0, c[0], (iconInk[1] - iconInk[0]) * iconScale,
+            ICON_GAP * unit, textInk[1] - textInk[0]);
         var colors = Fields.colors(type, Config.mode);
         // Offset seed per slot so slots wobble independently of the clock and each other.
         var rng = new Rng(mixSeed(seed + 7919 * (slot + 1)));
-        var iconW = Glyphs.ICON_W * GlyphRenderer.ICON_SCALE;
-        GlyphRenderer.drawIcon(dc, Fields.iconFor(type), left, c[1], style, colors[0], rng);
-        GlyphRenderer.drawText(dc, text, left + (iconW + ICON_GAP) * unit, c[1], style, [colors[1]], rng);
+        GlyphRenderer.drawIcon(dc, icon, parts[0] - iconInk[0] * iconScale, c[1], style, colors[0], rng);
+        GlyphRenderer.drawText(dc, text, parts[1] - textInk[0], c[1], style, [colors[1]], rng);
     }
 
     private function drawClock(dc as Graphics.Dc, w as Number, h as Number,

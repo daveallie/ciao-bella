@@ -25,4 +25,13 @@ module Layout {
         }
         return unit;
     }
+
+    // Returns [icon ink left, text left] in px for a slot centred on cx.
+    function slotParts(iconOnRight as Boolean, cx as Float, iconW as Float, gap as Float, textW as Float) as [Float, Float] {
+        var left = cx - (iconW + gap + textW) / 2.0;
+        if (iconOnRight) {
+            return [left + textW + gap, left];
+        }
+        return [left, left + iconW + gap];
+    }
 }

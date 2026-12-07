@@ -56,4 +56,22 @@ module Glyphs {
         }
         return [];
     }
+
+    // Left/right x of an icon's drawn strokes, in grid units.
+    function iconInk(id as Number) as [Number, Number] {
+        var s = icon(id);
+        var lo = ICON_W;
+        var hi = 0;
+        for (var j = 0; j < s.size(); j++) {
+            for (var k = 0; k < s[j].size(); k += 2) {
+                if (s[j][k] < lo) {
+                    lo = s[j][k];
+                }
+                if (s[j][k] > hi) {
+                    hi = s[j][k];
+                }
+            }
+        }
+        return [lo, hi];
+    }
 }
