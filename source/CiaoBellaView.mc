@@ -3,9 +3,7 @@ import Toybox.Lang;
 import Toybox.System;
 import Toybox.WatchUi;
 
-// Screenshot builds (shot.jungle) swap in a tinted background so the face stands out from the bezel.
-(:plainbg) const BG_COLOR = 0x000000;
-(:debugbg) const BG_COLOR = 0x1E2A44;
+const BG_COLOR = 0x000000;
 
 // live.jungle redraws every second so the variation can be watched in the simulator.
 (:minutely)

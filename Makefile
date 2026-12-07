@@ -42,7 +42,7 @@ gallery: sim
 
 shot: sim
 	@mkdir -p bin
-	$(MONKEYC) -d $(DEVICE) -f "$(JUNGLE);shot.jungle" -o bin/ciaobella-shot.prg -y $(KEY) -w
+	$(MONKEYC) -d $(DEVICE) -f $(JUNGLE) -o bin/ciaobella-shot.prg -y $(KEY) -w
 	@pkill -f monkeydo || true
 	@nohup $(MONKEYDO) bin/ciaobella-shot.prg $(DEVICE) > bin/run.log 2>&1 &
 	@sleep 8
