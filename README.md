@@ -6,6 +6,17 @@ A playful Garmin watch face for the Forerunner 165 / 165 Music and 255 Music. Th
 
 Requires the Connect IQ SDK, installed with [`connect-iq-sdk-manager-cli`](https://github.com/lindell/connect-iq-sdk-manager-cli), and a developer key at `~/.connectiq/developer_key.der`.
 
+No developer key yet? Create one (any key works for building your own copy):
+
+```bash
+mkdir -p ~/.connectiq
+openssl genrsa -out ~/.connectiq/developer_key.pem 4096
+openssl pkcs8 -topk8 -inform PEM -outform DER -nocrypt \
+  -in ~/.connectiq/developer_key.pem -out ~/.connectiq/developer_key.der
+```
+
+Download your watch's device profile with `connect-iq-sdk-manager-cli device download -d <device> --include-fonts` (`fr165m`, `fr165` or `fr255m`) and build with `make build DEVICE=<device>`.
+
 On macOS the SDK looks for devices in `~/Library/Application Support/Garmin/ConnectIQ`, but the CLI downloads them to `~/.Garmin/ConnectIQ`. Link them:
 
 ```bash
