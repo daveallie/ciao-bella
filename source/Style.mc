@@ -13,7 +13,7 @@ class Style {
 
 function clockStyle(w as Number) as Style {
     var s = new Style();
-    s.unit = w / 56.0;
+    s.unit = w / 72.0;
     s.weight = (w / 65).toNumber();
     s.dot = w / 90.0;
     s.wobble = 0.9;
