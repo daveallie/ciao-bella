@@ -1,0 +1,43 @@
+# Ciao Bella
+
+A playful Garmin watch face for the Forerunner 165 / 165 Music. The time is drawn as wobbly, hand-drawn pastel digits that are redrawn every minute and on each wrist raise. Four configurable corners can show the date, battery, steps, heart rate or calories.
+
+## Setup (once)
+
+Requires the Connect IQ SDK, installed with [`connect-iq-sdk-manager-cli`](https://github.com/lindell/connect-iq-sdk-manager-cli), and a developer key at `~/.connectiq/developer_key.der`.
+
+On macOS the SDK looks for devices in `~/Library/Application Support/Garmin/ConnectIQ`, but the CLI downloads them to `~/.Garmin/ConnectIQ`. Link them:
+
+```bash
+D=~/Library/Application\ Support/Garmin/ConnectIQ
+mkdir -p "$D"
+ln -s ~/.Garmin/ConnectIQ/Devices "$D/Devices"
+ln -s ~/.Garmin/ConnectIQ/Fonts "$D/Fonts"
+```
+
+## Commands
+
+| Command        | What it does                                                                |
+|----------------|-----------------------------------------------------------------------------|
+| `make build`   | Build `bin/ciaobella.prg` for `DEVICE` (default `fr165m`)                    |
+| `make test`    | Run the unit tests in the simulator                                         |
+| `make run`     | Build and load the face into the simulator                                  |
+| `make shot`    | Build with a tinted debug background, load it and screenshot to `bin/shot.png` |
+| `make package` | Build the release `bin/ciaobella.iq` for upload                             |
+
+`make shot` needs Screen Recording permission for your terminal (System Settings → Privacy & Security).
+
+## Settings
+
+In Garmin Connect (phone), under the face's settings:
+
+- **Top left / Top right / Bottom left / Bottom right**: Date, Battery, Steps, Heart rate, Calories or Empty. Default is date, battery, steps, heart rate.
+- **Field colours**: Classic (red icons, white numbers) or Each field its own colour.
+
+Settings only appear for store or beta installs, not sideloaded builds.
+
+## Installing on the watch
+
+**Private beta (recommended):** run `make package`, upload `bin/ciaobella.iq` as a beta app at <https://apps.garmin.com/developer/>, then install it from the Connect IQ app on your phone.
+
+**Sideload (quick checks, default settings only):** copy `bin/ciaobella.prg` into `GARMIN/Apps` on the watch with an MTP app such as OpenMTP. Remove it before installing the beta, because both use the same app id.
