@@ -151,61 +151,32 @@ module GlyphRenderer {
         return out;
     }
 
-    // Moves each node along its local normal by offsets[i] px.
-    function offsetPath(pts as Array<Float>, offsets as Array<Float>) as Array<Float> {
-        var n = pts.size() / 2;
-        var out = [] as Array<Float>;
-        for (var i = 0; i < n; i++) {
-            var a = i > 0 ? i - 1 : i;
-            var b = i < n - 1 ? i + 1 : i;
-            var dx = pts[2 * b] - pts[2 * a];
-            var dy = pts[2 * b + 1] - pts[2 * a + 1];
-            var len = Math.sqrt(dx * dx + dy * dy);
-            if (len == 0) {
-                len = 1.0;
-            }
-            out.add(pts[2 * i] - dy / len * offsets[i]);
-            out.add(pts[2 * i + 1] + dx / len * offsets[i]);
-        }
-        return out;
-    }
-
-    // Fixed noise in [0,1), read smoothly so variation drifts along a stroke instead of speckling.
+    // Fixed noise in [0,1): texture reads this instead of the Rng, which is too slow per speck.
     const NOISE = [0.452, 0.560, 0.924, 0.466, 0.508, 0.587, 0.185, 0.512, 0.630, 0.793, 0.094, 0.303, 0.091, 0.810, 0.693, 0.042, 0.982, 0.965, 0.654, 0.616, 0.157, 0.015, 0.528, 0.060, 0.190, 0.242, 0.030, 0.464, 0.441, 0.842, 0.519, 0.640, 0.500, 0.662, 0.457, 0.278, 0.998];
 
-    function smoothNoise(t as Float) as Float {
-        var n = NOISE.size();
-        var i = t.toNumber();
-        var f = t - i;
-        return NOISE[i % n] * (1 - f) + NOISE[(i + 1) % n] * f;
-    }
-
-    // Crayon look: several thinner opaque passes that wander across the stroke width, each
-    // drifting more and less saturated along its length, like wax laid down unevenly.
-    function drawLayered(dc as Dc, pts as Array<Float>, style as Style, color as Number, rng as Rng) as Void {
-        var n = pts.size() / 2;
-        var pens = [0.6, 0.5, 0.5];
-        for (var p = 0; p < style.passes && p < pens.size(); p++) {
-            var pen = (style.weight * pens[p] + 0.5).toNumber();
-            pen = pen < 2 ? 2 : pen;
-            dc.setPenWidth(pen);
-            var start = rng.pick(NOISE.size()) + 0.0;
-            var offsets = [] as Array<Float>;
-            for (var i = 0; i < n; i++) {
-                offsets.add((smoothNoise(start + i * 0.6) - 0.5) * 1.0 * style.weight);
-            }
-            var path = offsetPath(pts, offsets);
-            var satStart = rng.pick(NOISE.size()) + 0.0;
-            for (var i = 1; i < n; i++) {
-                var sat = (smoothNoise(satStart + i * 0.45) - 0.5) * 2 * style.satDrift;
-                dc.setColor(Palette.saturate(color, sat), Graphics.COLOR_TRANSPARENT);
-                dc.drawLine(path[2 * i - 2], path[2 * i - 1], path[2 * i], path[2 * i + 1]);
-            }
-            dc.fillCircle(path[0], path[1], pen / 2.0);
-            dc.fillCircle(path[2 * n - 2], path[2 * n - 1], pen / 2.0);
+    // Flecks inside a segment as flat [x, y, tone] triples; tone 0 = paler, 1 = richer.
+    function speckle(x0 as Float, y0 as Float, x1 as Float, y1 as Float, weight as Number,
+            density as Float, start as Number) as Array<Float or Number> {
+        var dx = x1 - x0;
+        var dy = y1 - y0;
+        var len = Math.sqrt(dx * dx + dy * dy);
+        var out = [] as Array<Float or Number>;
+        if (len == 0) {
+            return out;
         }
-        dc.setPenWidth(style.weight);
-        dc.setColor(color, Graphics.COLOR_TRANSPARENT);
+        var nx = -dy / len;
+        var ny = dx / len;
+        var count = Math.round(len * density).toNumber();
+        var n = NOISE.size();
+        for (var i = 0; i < count; i++) {
+            var j = start + i * 3;
+            var t = NOISE[j % n];
+            var off = (NOISE[(j + 7) % n] - 0.5) * 0.8 * weight;
+            out.add(x0 + dx * t + nx * off);
+            out.add(y0 + dy * t + ny * off);
+            out.add(NOISE[(j + 13) % n] < 0.5 ? 0 : 1);
+        }
+        return out;
     }
 
     // Scale, tilt and lift are about the cell centre so a glyph stays roughly in place on cy.
@@ -245,10 +216,6 @@ module GlyphRenderer {
             for (var p = 0; p < style.smoothPasses; p++) {
                 pts = relax(pts, 0.5);
             }
-            if (style.passes > 0) {
-                drawLayered(dc, pts, style, color, grainRng);
-                continue;
-            }
             for (var k = 0; k < pts.size(); k += 2) {
                 if (k > 0) {
                     dc.drawLine(pts[k - 2], pts[k - 1], pts[k], pts[k + 1]);
@@ -258,6 +225,28 @@ module GlyphRenderer {
                     dc.fillCircle(pts[k], pts[k + 1], r);
                 }
             }
+            if (style.speckle > 0.0) {
+                drawSpeckle(dc, pts, style, color, grainRng.pick(NOISE.size()));
+            }
         }
+    }
+
+    function drawSpeckle(dc as Dc, pts as Array<Float>, style as Style, color as Number, start as Number) as Void {
+        var tones = [Palette.saturate(color, -0.5), Palette.saturate(Palette.dim(color, 0.85), 0.6)];
+        // drawPoint uses the pen width, so this also sets the fleck size.
+        dc.setPenWidth(2);
+        var current = -1;
+        for (var k = 2; k < pts.size(); k += 2) {
+            var g = speckle(pts[k - 2], pts[k - 1], pts[k], pts[k + 1], style.weight, style.speckle, start + k);
+            for (var q = 0; q < g.size(); q += 3) {
+                if (g[q + 2] != current) {
+                    current = g[q + 2];
+                    dc.setColor(tones[current], Graphics.COLOR_TRANSPARENT);
+                }
+                dc.drawPoint(g[q], g[q + 1]);
+            }
+        }
+        dc.setColor(color, Graphics.COLOR_TRANSPARENT);
+        dc.setPenWidth(style.weight);
     }
 }
