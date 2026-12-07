@@ -3,6 +3,8 @@ import Toybox.Lang;
 import Toybox.Math;
 
 module GlyphRenderer {
+    const ICON_SCALE = 1.4;
+
     function measure(text as String, style as Style) as Float {
         var chars = text.toCharArray();
         var units = 0.0;
@@ -88,7 +90,13 @@ module GlyphRenderer {
     function drawIcon(dc as Dc, id as Number, x as Float, cy as Float, style as Style,
             color as Number, rng as Rng) as Void {
         prepare(dc, style);
-        drawStrokes(dc, Glyphs.icon(id), x, cy, Glyphs.ICON_W, Glyphs.ICON_H, 1.0, 0.0, 0.0, style, color, rng);
+        var iconStyle = new Style();
+        iconStyle.unit = style.unit * ICON_SCALE;
+        iconStyle.weight = style.weight;
+        iconStyle.segLen = style.segLen;
+        iconStyle.wobble = style.wobble * 0.4;
+        iconStyle.smoothPasses = 0;
+        drawStrokes(dc, Glyphs.icon(id), x, cy, Glyphs.ICON_W, Glyphs.ICON_H, 1.0, 0.0, 0.0, iconStyle, color, rng);
     }
 
     function prepare(dc as Dc, style as Style) as Void {

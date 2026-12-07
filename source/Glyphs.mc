@@ -36,7 +36,7 @@ module Glyphs {
             case ':': return 4;
             case '/': return 8;
             case '-': return 8;
-            case ' ': return 5;
+            case ' ': return 2;
         }
         return GLYPH_W;
     }

@@ -26,6 +26,32 @@ class CiaoBellaView extends WatchUi.WatchFace {
         var seed = _regen.seedFor(t.hour * 60 + t.min);
 
         drawClock(dc, w, h, t, seed);
+        if (!_sleeping) {
+            var snap = Fields.readSnapshot();
+            for (var slot = 0; slot < Config.slots.size(); slot++) {
+                var type = Config.slots[slot];
+                if (type != Fields.NONE) {
+                    drawSlot(dc, w, h, slot, type, snap, seed);
+                }
+            }
+        }
+    }
+
+    private function drawSlot(dc as Graphics.Dc, w as Number, h as Number, slot as Number,
+            type as Number, snap as Dictionary, seed as Number) as Void {
+        var text = Fields.format(type, snap);
+        var style = fieldStyle(w);
+        var iconGap = 3.0;
+        var iconW = Glyphs.ICON_W * GlyphRenderer.ICON_SCALE;
+        var units = iconW + iconGap + GlyphRenderer.measure(text, style) / style.unit;
+        style.unit = Layout.fitUnit(units, style.unit, Layout.SLOT_MAX_W * w);
+        var c = Layout.slotCenter(slot, w, h);
+        var left = c[0] - units * style.unit / 2.0;
+        var colors = Fields.colors(type, Config.mode);
+        // Offset seed per slot so slots wobble independently of the clock and each other.
+        var rng = new Rng(seed + 7919 * (slot + 1));
+        GlyphRenderer.drawIcon(dc, Fields.iconFor(type), left, c[1], style, colors[0], rng);
+        GlyphRenderer.drawText(dc, text, left + (iconW + iconGap) * style.unit, c[1], style, [colors[1]], rng);
     }
 
     private function drawClock(dc as Graphics.Dc, w as Number, h as Number,

@@ -57,3 +57,11 @@ function testFitUnitShrinks(logger as Test.Logger) as Boolean {
     Test.assertEqual(Layout.fitUnit(100.0, 2.0, 120.0), 1.2);
     return true;
 }
+
+(:test)
+function testSideBySideSlotsLeaveAGap(logger as Test.Logger) as Boolean {
+    var w = 390;
+    var gap = Layout.slotCenter(1, w, w)[0] - Layout.slotCenter(0, w, w)[0] - Layout.SLOT_MAX_W * w;
+    Test.assert(gap >= 0.05 * w);
+    return true;
+}
