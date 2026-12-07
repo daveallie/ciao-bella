@@ -7,6 +7,8 @@ class Style {
     var tilt as Float = 0.0;
     var lift as Float = 0.0;
     var smoothPasses as Number = 0;
+    var passes as Number = 0;
+    var satDrift as Float = 0.0;
     var wobble as Float = 0.0;
     var sizeVar as Float = 0.0;
     var gap as Float = 0.0;
@@ -17,12 +19,14 @@ class Style {
 function clockStyle(w as Number) as Style {
     var s = new Style();
     s.unit = w / 72.0;
-    s.weight = (w / 65).toNumber();
+    s.weight = (w / 55).toNumber();
     s.segLen = 2.5;
     s.tilt = 0.12;
     s.lift = 1.2;
     s.wobble = 0.7;
     s.smoothPasses = 1;
+    s.passes = 3;
+    s.satDrift = 0.7;
     s.sizeVar = 0.13;
     s.gap = 4.0;
     return s;
@@ -46,5 +50,6 @@ function fieldStyle(w as Number) as Style {
 function lowPowerStyle(w as Number) as Style {
     var s = clockStyle(w);
     s.weight = 3;
+    s.passes = 0;
     return s;
 }

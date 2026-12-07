@@ -95,3 +95,15 @@ function testRelaxPullsInteriorTowardNeighbours(logger as Test.Logger) as Boolea
     Test.assertEqual(out[5], 0.0);
     return true;
 }
+
+(:test)
+function testOffsetPathMovesAlongNormal(logger as Test.Logger) as Boolean {
+    var out = GlyphRenderer.offsetPath([0.0, 0.0, 10.0, 0.0, 20.0, 0.0], [1.0, 2.0, -1.0]);
+    Test.assertEqual(out[0], 0.0);
+    Test.assertEqual(out[1], 1.0);
+    Test.assertEqual(out[2], 10.0);
+    Test.assertEqual(out[3], 2.0);
+    Test.assertEqual(out[4], 20.0);
+    Test.assertEqual(out[5], -1.0);
+    return true;
+}
