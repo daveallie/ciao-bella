@@ -97,11 +97,11 @@ class CiaoBellaView extends WatchUi.WatchFace {
             t as System.ClockTime, seed as Number) as Void {
         var text = formatTime(t.hour, t.min, System.getDeviceSettings().is24Hour);
         var rng = new Rng(seed);
-        var colors = [] as Array<Number>;
-        var digits = text.length() - 1;
-        for (var i = 0; i < digits; i++) {
-            var c = Palette.CRAYONS[rng.pick(Palette.CRAYONS.size())];
-            colors.add(lowPower() ? Palette.dim(c, 0.5) : c);
+        var colors = Palette.pickColours(text.length() - 1, rng);
+        if (lowPower()) {
+            for (var i = 0; i < colors.size(); i++) {
+                colors[i] = Palette.dim(colors[i], 0.5);
+            }
         }
         // drawText cycles colours per drawn glyph, so give the colon the first digit's colour.
         var cycled = [] as Array<Number>;

@@ -18,4 +18,28 @@ module Palette {
         var b = ((color & 0xFF) * factor).toNumber();
         return (r << 16) | (g << 8) | b;
     }
+
+    // Random crayons for n digits, allowing at most one repeated colour.
+    function pickColours(n as Number, rng as Rng) as Array<Number> {
+        var out = [] as Array<Number>;
+        var repeated = false;
+        for (var i = 0; i < n; i++) {
+            var c = CRAYONS[rng.pick(CRAYONS.size())];
+            if (out.indexOf(c) >= 0) {
+                if (repeated) {
+                    var unused = [] as Array<Number>;
+                    for (var k = 0; k < CRAYONS.size(); k++) {
+                        if (out.indexOf(CRAYONS[k]) < 0) {
+                            unused.add(CRAYONS[k]);
+                        }
+                    }
+                    c = unused[rng.pick(unused.size())];
+                } else {
+                    repeated = true;
+                }
+            }
+            out.add(c);
+        }
+        return out;
+    }
 }
