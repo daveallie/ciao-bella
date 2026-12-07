@@ -49,7 +49,7 @@ class CiaoBellaView extends WatchUi.WatchFace {
         }
     }
 
-    private const ICON_GAP = 3.0;
+    private const ICON_GAP = 5.0;
 
     private function slotUnits(text as String, style as Style) as Float {
         return Glyphs.ICON_W * GlyphRenderer.ICON_SCALE + ICON_GAP + GlyphRenderer.measure(text, style) / style.unit;

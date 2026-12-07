@@ -31,7 +31,7 @@ function clockStyle(w as Number) as Style {
 function fieldStyle(w as Number) as Style {
     var s = new Style();
     s.unit = w / 200.0;
-    var weight = (w / 180).toNumber();
+    var weight = (w / 130).toNumber();
     s.weight = weight > 2 ? weight : 2;
     s.segLen = 3.5;
     s.tilt = 0.05;
