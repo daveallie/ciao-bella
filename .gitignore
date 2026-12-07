@@ -1,4 +1,7 @@
 .superpowers/
 docs/superpowers/
 bin/
+tmp/
+*.prg
+*.iq
 .DS_Store
