@@ -10,6 +10,9 @@ var best = 0, bestArea = 0.0
 for w in list {
     let owner = (w[kCGWindowOwnerName as String] as? String ?? "").lowercased()
     guard owner.contains("simulator") || owner.contains("connectiq") else { continue }
+    // The device window is titled "CIQ Simulator..."; skip open dialogs such as Activity Monitoring.
+    let title = w[kCGWindowName as String] as? String ?? ""
+    guard title.hasPrefix("CIQ Simulator") else { continue }
     let b = w[kCGWindowBounds as String] as? [String: Double] ?? [:]
     let area = (b["Width"] ?? 0) * (b["Height"] ?? 0)
     if area > bestArea { bestArea = area; best = w[kCGWindowNumber as String] as? Int ?? 0 }
