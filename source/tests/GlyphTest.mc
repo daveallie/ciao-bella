@@ -95,19 +95,3 @@ function testRelaxPullsInteriorTowardNeighbours(logger as Test.Logger) as Boolea
     Test.assertEqual(out[5], 0.0);
     return true;
 }
-
-(:test)
-function testSpeckleStaysInsideStroke(logger as Test.Logger) as Boolean {
-    // Horizontal 20px segment, 7px pen, 0.8 specks per px: 16 specks within ±0.4 of the pen.
-    var g = GlyphRenderer.speckle(0.0, 0.0, 20.0, 0.0, 7, 0.8, 5);
-    Test.assertEqual(g.size(), 16 * 3);
-    var tones = [0, 0];
-    for (var i = 0; i < g.size(); i += 3) {
-        Test.assert(g[i] >= 0.0 && g[i] <= 20.0);
-        var d = g[i + 1] < 0 ? -g[i + 1] : g[i + 1];
-        Test.assert(d <= 2.8);
-        tones[g[i + 2]] += 1;
-    }
-    Test.assert(tones[0] > 0 && tones[1] > 0);
-    return true;
-}
