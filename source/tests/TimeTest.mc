@@ -22,3 +22,11 @@ function testDim(logger as Test.Logger) as Boolean {
     Test.assertEqual(Palette.dim(0xFF8040, 0.5), 0x7F4020);
     return true;
 }
+
+(:test)
+function testLowPowerLookOnlyWithBurnInProtection(logger as Test.Logger) as Boolean {
+    Test.assert(useLowPowerLook(true, true));
+    Test.assert(!useLowPowerLook(true, false));
+    Test.assert(!useLowPowerLook(false, true));
+    return true;
+}

@@ -16,12 +16,20 @@ function regenKey(t as System.ClockTime) as Number {
     return (t.hour * 60 + t.min) * 60 + t.sec;
 }
 
+// MIP screens are always on with no burn-in risk, so they keep the full face when the wrist is down.
+function useLowPowerLook(sleeping as Boolean, burnInProtection as Boolean) as Boolean {
+    return sleeping && burnInProtection;
+}
+
 class CiaoBellaView extends WatchUi.WatchFace {
     private var _sleeping as Boolean = false;
+    private var _burnIn as Boolean = false;
     private var _regen as Regenerator;
 
     function initialize() {
         WatchFace.initialize();
+        var ds = System.getDeviceSettings();
+        _burnIn = (ds has :requiresBurnInProtection) && ds.requiresBurnInProtection;
         _regen = new Regenerator(System.getTimer());
     }
 
@@ -35,7 +43,7 @@ class CiaoBellaView extends WatchUi.WatchFace {
         var seed = _regen.seedFor(regenKey(t));
 
         drawClock(dc, w, h, t, seed);
-        if (!_sleeping) {
+        if (!lowPower()) {
             var snap = Fields.readSnapshot();
             var unit = slotUnit(w);
             for (var slot = 0; slot < Config.slots.size(); slot++) {
@@ -93,7 +101,7 @@ class CiaoBellaView extends WatchUi.WatchFace {
         var digits = text.length() - 1;
         for (var i = 0; i < digits; i++) {
             var c = Palette.CRAYONS[rng.pick(Palette.CRAYONS.size())];
-            colors.add(_sleeping ? Palette.dim(c, 0.5) : c);
+            colors.add(lowPower() ? Palette.dim(c, 0.5) : c);
         }
         // drawText cycles colours per drawn glyph, so give the colon the first digit's colour.
         var cycled = [] as Array<Number>;
@@ -107,10 +115,14 @@ class CiaoBellaView extends WatchUi.WatchFace {
                 d++;
             }
         }
-        var style = _sleeping ? lowPowerStyle(w) : clockStyle(w);
+        var style = lowPower() ? lowPowerStyle(w) : clockStyle(w);
         var ink = GlyphRenderer.inkBounds(text, style);
         var x = w / 2.0 - (ink[0] + ink[1]) / 2.0;
         GlyphRenderer.drawText(dc, text, x, h / 2.0, style, cycled, rng);
+    }
+
+    private function lowPower() as Boolean {
+        return useLowPowerLook(_sleeping, _burnIn);
     }
 
     function onEnterSleep() as Void {

@@ -1,6 +1,6 @@
 # Ciao Bella
 
-A playful Garmin watch face for the Forerunner 165 / 165 Music. The time is drawn as wobbly, hand-drawn pastel digits that are redrawn every minute and on each wrist raise. Four configurable corners can show the date, battery, steps, heart rate or calories.
+A playful Garmin watch face for the Forerunner 165 / 165 Music and 255 Music. The time is drawn as wobbly, hand-drawn pastel digits that are redrawn every minute and on each wrist raise. Four configurable corners can show the date, battery, steps, heart rate or calories.
 
 ## Setup (once)
 
