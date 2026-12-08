@@ -1,10 +1,10 @@
 # Ciao Bella
 
-A playful Garmin watch face for the Forerunner 165 / 165 Music and 255 Music. The time is drawn as wobbly, hand-drawn pastel digits that are redrawn every minute and on each wrist raise. Four configurable corners can show the date, battery, steps, heart rate or calories.
+A playful Garmin watch face for the Forerunner 165 / 165 Music and 255 Music. The time is drawn as wobbly, hand-drawn pastel digits that are redrawn every minute and on each wrist raise. Four configurable corners can show the date, battery, steps, heart rate or calories. There's also an analog style with crayon hands on a hand-drawn dial.
 
-| Classic | Each field its own colour | Always-on (wrist down) | Forerunner 255 Music |
-|:-:|:-:|:-:|:-:|
-| ![Classic](screenshots/fr165m-classic.png) | ![Per-field colours](screenshots/fr165m-per-field.png) | ![Always-on](screenshots/fr165m-always-on.png) | ![Forerunner 255 Music](screenshots/fr255m-classic.png) |
+| Classic | Each field its own colour | Analog | Always-on (wrist down) | Forerunner 255 Music |
+|:-:|:-:|:-:|:-:|:-:|
+| ![Classic](screenshots/fr165m-classic.png) | ![Per-field colours](screenshots/fr165m-per-field.png) | ![Analog](screenshots/fr165m-analog.png) | ![Always-on](screenshots/fr165m-always-on.png) | ![Forerunner 255 Music](screenshots/fr255m-classic.png) |
 
 ## Setup (once)
 
@@ -48,6 +48,7 @@ ln -s ~/.Garmin/ConnectIQ/Fonts "$D/Fonts"
 
 In Garmin Connect (phone), under the face's settings:
 
+- **Clock style**: Digital (default) or Analog.
 - **Top left / Top right / Bottom left / Bottom right**: Date, Battery, Steps, Heart rate, Calories or Empty. Default is date, battery, steps, heart rate.
 - **Field colours**: Classic (red icons, white numbers) or Each field its own colour.
 
