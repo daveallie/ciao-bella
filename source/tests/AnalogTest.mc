@@ -73,3 +73,13 @@ function testDialColoursDistinct(logger as Test.Logger) as Boolean {
     }
     return true;
 }
+
+(:test)
+function testArrowStroke(logger as Test.Logger) as Boolean {
+    var s = Analog.arrowStroke(0, 20, 4);
+    Test.assertEqual(s.size(), 3);
+    assertNumbers(s[0], [20, 20, 20, 0]);
+    assertNumbers(s[1], [16, 4, 20, 0]);
+    assertNumbers(s[2], [24, 4, 20, 0]);
+    return true;
+}

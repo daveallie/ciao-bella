@@ -48,3 +48,21 @@ function lowPowerStyle(w as Number) as Style {
     s.weight = (w / 78).toNumber();
     return s;
 }
+
+function numeralStyle(w as Number) as Style {
+    var s = clockStyle(w);
+    s.unit = w / 150.0;
+    s.weight = (w / 70).toNumber();
+    s.gap = 2.0;
+    return s;
+}
+
+// Weight is set per hand or tick by the caller.
+function handStyle(w as Number) as Style {
+    var s = new Style();
+    s.unit = w / 240.0;
+    s.segLen = 10.0;
+    s.wobble = 2.0;
+    s.smoothPasses = 1;
+    return s;
+}

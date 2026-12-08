@@ -25,6 +25,15 @@ module Analog {
         return [[outer, outer - inner, outer, 0]];
     }
 
+    // Barbs are separate strokes ending on the tip, so smoothing can't round the point off.
+    function arrowStroke(inner as Number, outer as Number, barb as Number) as Array<Array<Number>> {
+        return [
+            [outer, outer - inner, outer, 0],
+            [outer - barb, barb, outer, 0],
+            [outer + barb, barb, outer, 0]
+        ];
+    }
+
     // Four numeral colours, then hour hand, minute hand and centre dot, each unused so far.
     function dialColours(rng as Rng) as Array<Number> {
         var out = Palette.pickColours(NUMERALS.size(), rng);
