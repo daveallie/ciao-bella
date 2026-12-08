@@ -70,7 +70,8 @@ class CiaoBellaView extends WatchUi.WatchFace {
                 widths.add(slotUnits(Fields.widest(Config.slots[i]), style));
             }
         }
-        return Layout.sharedUnit(widths, style.unit, Layout.SLOT_MAX_W * w);
+        var maxW = Config.clockStyle == Config.ANALOG ? Layout.ANALOG_SLOT_MAX_W : Layout.SLOT_MAX_W;
+        return Layout.sharedUnit(widths, style.unit, maxW * w);
     }
 
     private function drawSlot(dc as Graphics.Dc, w as Number, h as Number, slot as Number,
@@ -82,9 +83,17 @@ class CiaoBellaView extends WatchUi.WatchFace {
         var iconInk = Glyphs.iconInk(icon);
         var iconScale = GlyphRenderer.ICON_SCALE * unit;
         var textInk = GlyphRenderer.inkBounds(text, style);
-        var c = Layout.slotCenter(slot, w, h);
-        // Left-hand slots put the icon after the value; icons are pinned either side of the centre line.
-        var parts = Layout.anchoredParts(slot % 2 == 0, w / 2.0, Layout.ICON_HALF_GAP * w,
+        var c = Layout.slotCenter(slot, w, h, Config.clockStyle);
+        // Left-hand slots put the icon after the value, so icons always face the centre.
+        var iconOnRight = slot % 2 == 0;
+        var anchor = w / 2.0;
+        var halfGap = Layout.ICON_HALF_GAP * w;
+        if (Config.clockStyle == Config.ANALOG) {
+            // Pinned at the widest value's inner edge so the icon stays put as the value changes.
+            anchor = Layout.innerEdge(c[0], iconOnRight, slotUnits(Fields.widest(type), style) * unit);
+            halfGap = 0.0;
+        }
+        var parts = Layout.anchoredParts(iconOnRight, anchor, halfGap,
             (iconInk[1] - iconInk[0]) * iconScale, ICON_GAP * unit, textInk[1] - textInk[0]);
         var colors = Fields.colors(type, Config.mode);
         // Offset seed per slot so slots wobble independently of the clock and each other.

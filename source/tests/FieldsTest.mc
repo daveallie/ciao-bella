@@ -1,4 +1,5 @@
 import Toybox.Lang;
+import Toybox.Math;
 import Toybox.Test;
 
 (:test)
@@ -44,10 +45,29 @@ function testColors(logger as Test.Logger) as Boolean {
 
 (:test)
 function testSlotCenters(logger as Test.Logger) as Boolean {
-    var p = Layout.slotCenter(0, 390, 390);
+    var p = Layout.slotCenter(0, 390, 390, Config.DIGITAL);
     Test.assert(p[0] < 195 && p[1] < 195);
-    p = Layout.slotCenter(3, 390, 390);
+    p = Layout.slotCenter(3, 390, 390, Config.DIGITAL);
     Test.assert(p[0] > 195 && p[1] > 195);
+    return true;
+}
+
+(:test)
+function testAnalogSlotCentres(logger as Test.Logger) as Boolean {
+    var d = (0.29 * 390 * Math.sin(Math.PI / 4)).toFloat();
+    var expected = [[195 - d, 195 - d], [195 + d, 195 - d], [195 - d, 195 + d], [195 + d, 195 + d]];
+    for (var slot = 0; slot < 4; slot++) {
+        var p = Layout.slotCenter(slot, 390, 390, Config.ANALOG);
+        Test.assert(near(p[0], expected[slot][0]));
+        Test.assert(near(p[1], expected[slot][1]));
+    }
+    return true;
+}
+
+(:test)
+function testInnerEdge(logger as Test.Logger) as Boolean {
+    Test.assertEqual(Layout.innerEdge(100.0, true, 40.0), 120.0);
+    Test.assertEqual(Layout.innerEdge(300.0, false, 40.0), 280.0);
     return true;
 }
 
