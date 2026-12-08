@@ -6,7 +6,13 @@ module Layout {
     const ICON_HALF_GAP = 0.04;
     const ANALOG_SLOT_R = 0.29;
     const ANALOG_SLOT_DY = 0.16;
-    const ANALOG_SLOT_MAX_W = 0.30;
+    const ANALOG_SLOT_MAX_W = 0.27;
+    const ICON_GAP = 7.0;
+
+    // Icon, gap and value width in grid units of style.
+    function fieldUnits(text as String, style as Style) as Float {
+        return Glyphs.ICON_W * GlyphRenderer.ICON_SCALE + ICON_GAP + GlyphRenderer.measure(text, style) / style.unit;
+    }
 
     // Slot order: top-left, top-right, bottom-left, bottom-right.
     function slotCenter(slot as Number, w as Number, h as Number, style as Number) as [Float, Float] {

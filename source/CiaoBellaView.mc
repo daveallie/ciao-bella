@@ -66,8 +66,6 @@ class CiaoBellaView extends WatchUi.WatchFace {
         }
     }
 
-    private const TICK_INNER = 98;
-    private const TICK_OUTER = 108;
     private const HOUR_HAND = 58;
     private const MINUTE_HAND = 88;
     // In low power the hands start off-centre so the pivot pixels aren't lit all night.
@@ -86,13 +84,12 @@ class CiaoBellaView extends WatchUi.WatchFace {
         var cy = h / 2.0;
         if (!lowPower()) {
             var ts = handStyle(w);
-            var tw = (w / 90).toNumber();
-            ts.weight = tw > 2 ? tw : 2;
+            ts.weight = Analog.tickWeight(w);
             GlyphRenderer.prepare(dc, ts);
             for (var hr = 0; hr < 12; hr++) {
                 if (Analog.NUMERAL_HOURS.indexOf(hr) < 0) {
-                    GlyphRenderer.drawStrokes(dc, Analog.radialStroke(TICK_INNER, TICK_OUTER),
-                        cx - TICK_OUTER * ts.unit, cy, 2 * TICK_OUTER, 2 * TICK_OUTER,
+                    GlyphRenderer.drawStrokes(dc, Analog.radialStroke(Analog.TICK_INNER, Analog.TICK_OUTER),
+                        cx - Analog.TICK_OUTER * ts.unit, cy, 2 * Analog.TICK_OUTER, 2 * Analog.TICK_OUTER,
                         1.0, Analog.hourAngle(hr), 0.0, ts, Analog.TICK_GREY, rng);
                 }
             }
@@ -135,19 +132,13 @@ class CiaoBellaView extends WatchUi.WatchFace {
             2 * length, 2 * length, 1.0, angle, 0.0, hs, colour, rng);
     }
 
-    private const ICON_GAP = 7.0;
-
-    private function slotUnits(text as String, style as Style) as Float {
-        return Glyphs.ICON_W * GlyphRenderer.ICON_SCALE + ICON_GAP + GlyphRenderer.measure(text, style) / style.unit;
-    }
-
     // One size for all slots, fitted to each configured field's widest value, so corners match and never jump.
     private function slotUnit(w as Number) as Float {
         var style = fieldStyle(w);
         var widths = [] as Array<Float>;
         for (var i = 0; i < Config.slots.size(); i++) {
             if (Config.slots[i] != Fields.NONE) {
-                widths.add(slotUnits(Fields.widest(Config.slots[i]), style));
+                widths.add(Layout.fieldUnits(Fields.widest(Config.slots[i]), style));
             }
         }
         var maxW = Config.clockStyle == Config.ANALOG ? Layout.ANALOG_SLOT_MAX_W : Layout.SLOT_MAX_W;
@@ -170,11 +161,11 @@ class CiaoBellaView extends WatchUi.WatchFace {
         var halfGap = Layout.ICON_HALF_GAP * w;
         if (Config.clockStyle == Config.ANALOG) {
             // Pinned at the widest value's inner edge so the icon stays put as the value changes.
-            anchor = Layout.innerEdge(c[0], iconOnRight, slotUnits(Fields.widest(type), style) * unit);
+            anchor = Layout.innerEdge(c[0], iconOnRight, Layout.fieldUnits(Fields.widest(type), style) * unit);
             halfGap = 0.0;
         }
         var parts = Layout.anchoredParts(iconOnRight, anchor, halfGap,
-            (iconInk[1] - iconInk[0]) * iconScale, ICON_GAP * unit, textInk[1] - textInk[0]);
+            (iconInk[1] - iconInk[0]) * iconScale, Layout.ICON_GAP * unit, textInk[1] - textInk[0]);
         var colors = Fields.colors(type, Config.mode);
         // Offset seed per slot so slots wobble independently of the clock and each other.
         var rng = new Rng(mixSeed(seed + 7919 * (slot + 1)));

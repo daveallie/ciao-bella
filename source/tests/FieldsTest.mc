@@ -123,3 +123,29 @@ function testAnchoredPartsRightSlot(logger as Test.Logger) as Boolean {
     Test.assertEqual(p[1], 226.0);
     return true;
 }
+
+(:test)
+function testAnalogFieldsClearTicks(logger as Test.Logger) as Boolean {
+    var types = Config.SLOT_DEFAULTS;
+    var sizes = [390, 260];
+    for (var s = 0; s < sizes.size(); s++) {
+        var w = sizes[s];
+        var style = fieldStyle(w);
+        var widths = [] as Array<Float>;
+        for (var i = 0; i < types.size(); i++) {
+            widths.add(Layout.fieldUnits(Fields.widest(types[i]), style));
+        }
+        var unit = Layout.sharedUnit(widths, style.unit, Layout.ANALOG_SLOT_MAX_W * w);
+        var hs = handStyle(w);
+        var tickEdge = Analog.TICK_INNER * hs.unit - (Analog.tickWeight(w) / 2.0 + hs.wobble * hs.unit);
+        var pen = style.weight / 2.0 + (style.wobble + style.lift) * unit;
+        for (var slot = 0; slot < 4; slot++) {
+            // The widest value is centred on the slot, so its outer corner is half its width out.
+            var c = Layout.slotCenter(slot, w, w, Config.ANALOG);
+            var dx = (w / 2.0 - c[0]).abs() + widths[slot] * unit / 2.0;
+            var dy = (w / 2.0 - c[1]).abs() + Glyphs.GLYPH_H / 2.0 * unit;
+            Test.assert(Math.sqrt(dx * dx + dy * dy) + pen < tickEdge);
+        }
+    }
+    return true;
+}

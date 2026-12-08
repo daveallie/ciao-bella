@@ -6,6 +6,14 @@ module Analog {
     const NUMERAL_HOURS = [0, 3, 6, 9];
     const NUMERALS = ["12", "3", "6", "9"];
     const TICK_GREY = 0x808080;
+    // Tick radii in handStyle units.
+    const TICK_INNER = 101;
+    const TICK_OUTER = 111;
+
+    function tickWeight(w as Number) as Number {
+        var tw = (w / 90).toNumber();
+        return tw > 2 ? tw : 2;
+    }
 
     function handAngles(hour24 as Number, minute as Number) as [Float, Float] {
         var hour = ((hour24 % 12) + minute / 60.0) * Math.PI / 6;
