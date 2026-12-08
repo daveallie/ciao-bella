@@ -1,4 +1,11 @@
 <settings xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://developer.garmin.com/downloads/connect-iq/resources.xsd">
+    <setting propertyKey="@Properties.clockStyle" title="@Strings.ClockStyleTitle" prompt="@Strings.ClockStylePrompt">
+        <settingConfig type="list">
+            <listEntry value="-1">@Strings.OptDefault</listEntry>
+            <listEntry value="0">@Strings.OptDigital</listEntry>
+            <listEntry value="1">@Strings.OptAnalog</listEntry>
+        </settingConfig>
+    </setting>
     <setting propertyKey="@Properties.slotTopLeft" title="@Strings.SlotTopLeftTitle" prompt="@Strings.SlotPrompt">
         <settingConfig type="list">
             <listEntry value="-1">@Strings.OptDefault</listEntry>

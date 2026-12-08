@@ -16,4 +16,8 @@
     <string id="ColourModePrompt">Classic: red icons, white numbers. Each field its own colour: one pastel per field.</string>
     <string id="OptClassic">Classic</string>
     <string id="OptPerField">Each field its own colour</string>
+    <string id="ClockStyleTitle">Clock style</string>
+    <string id="ClockStylePrompt">Digital: big crayon numbers. Analog: crayon hands on a dial.</string>
+    <string id="OptDigital">Digital</string>
+    <string id="OptAnalog">Analog</string>
 </strings>

@@ -31,3 +31,12 @@ function testColorMode(logger as Test.Logger) as Boolean {
     Test.assertEqual(Config.colorMode(5), Config.CLASSIC);
     return true;
 }
+
+(:test)
+function testClockStyle(logger as Test.Logger) as Boolean {
+    Test.assertEqual(Config.clockStyleFor(-1), Config.DIGITAL);
+    Test.assertEqual(Config.clockStyleFor(0), Config.DIGITAL);
+    Test.assertEqual(Config.clockStyleFor(1), Config.ANALOG);
+    Test.assertEqual(Config.clockStyleFor(7), Config.DIGITAL);
+    return true;
+}
