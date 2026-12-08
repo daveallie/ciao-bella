@@ -5,15 +5,16 @@ module Layout {
     const SLOT_MAX_W = 0.36;
     const ICON_HALF_GAP = 0.04;
     const ANALOG_SLOT_R = 0.29;
+    const ANALOG_SLOT_DY = 0.16;
     const ANALOG_SLOT_MAX_W = 0.30;
 
     // Slot order: top-left, top-right, bottom-left, bottom-right.
     function slotCenter(slot as Number, w as Number, h as Number, style as Number) as [Float, Float] {
         if (style == Config.ANALOG) {
-            // Diagonals between the numerals: 10:30, 1:30, 7:30, 4:30.
+            // Across from the 10:30 / 1:30 / 7:30 / 4:30 diagonals, pulled in vertically towards the middle.
             var d = (ANALOG_SLOT_R * w * Math.sin(Math.PI / 4)).toFloat();
             var dx = (slot % 2 == 0) ? -d : d;
-            var dy = (slot < 2) ? -d : d;
+            var dy = (slot < 2 ? -ANALOG_SLOT_DY : ANALOG_SLOT_DY) * h;
             return [w / 2.0 + dx, h / 2.0 + dy];
         }
         var x = (slot % 2 == 0) ? 0.30 * w : 0.70 * w;

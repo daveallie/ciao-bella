@@ -55,7 +55,8 @@ function testSlotCenters(logger as Test.Logger) as Boolean {
 (:test)
 function testAnalogSlotCentres(logger as Test.Logger) as Boolean {
     var d = (0.29 * 390 * Math.sin(Math.PI / 4)).toFloat();
-    var expected = [[195 - d, 195 - d], [195 + d, 195 - d], [195 - d, 195 + d], [195 + d, 195 + d]];
+    var dy = (0.16 * 390).toFloat();
+    var expected = [[195 - d, 195 - dy], [195 + d, 195 - dy], [195 - d, 195 + dy], [195 + d, 195 + dy]];
     for (var slot = 0; slot < 4; slot++) {
         var p = Layout.slotCenter(slot, 390, 390, Config.ANALOG);
         Test.assert(near(p[0], expected[slot][0]));
