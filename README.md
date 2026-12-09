@@ -56,6 +56,6 @@ Settings only appear for store or beta installs, not sideloaded builds.
 
 ## Installing on the watch
 
-**Private beta (recommended):** run `make package`, upload `bin/ciaobella.iq` as a beta app at <https://apps.garmin.com/developer/>, then install it from the Connect IQ app on your phone.
+**Private beta (recommended):** run `make package`, upload `bin/ciaobella.iq` as a beta app at <https://apps-developer.garmin.com/>, then install it from the Connect IQ app on your phone.
 
 **Sideload (quick checks, default settings only):** copy `bin/ciaobella.prg` into `GARMIN/Apps` on the watch with an MTP app such as OpenMTP. Remove it before installing the beta, because both use the same app id.
